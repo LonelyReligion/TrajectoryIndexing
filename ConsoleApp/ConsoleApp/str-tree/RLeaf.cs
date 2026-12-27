@@ -20,7 +20,7 @@ namespace RMVB_konsola.Indeks.R
         {
         }
 
-        public RLeaf(Rectangle r) : base(r)
+        public RLeaf(Segment r) : base(r)
         {
 
         }
@@ -138,7 +138,7 @@ namespace RMVB_konsola.Indeks.R
             return (sum, counter);
         }
 
-        public override List<Urzadzenie> SearchBy(Rectangle rect)
+        public override List<Urzadzenie> SearchBy(Segment rect)
         {
             List<Urzadzenie> result = new List<Urzadzenie>();
 
@@ -165,7 +165,7 @@ namespace RMVB_konsola.Indeks.R
             return result;
         }
 
-        public override (List<int>, decimal, decimal) FindSpaceAggregate(Rectangle rect)
+        public override (List<int>, decimal, decimal) FindSpaceAggregate(Segment rect)
         {
             throw new NotImplementedException();
         }

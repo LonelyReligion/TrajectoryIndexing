@@ -21,7 +21,7 @@ namespace RMVB_konsola.Indeks.R
 
         }
 
-        public RBranch(Rectangle r) : base(r)
+        public RBranch(Segment r) : base(r)
         {
 
         }
@@ -191,7 +191,7 @@ namespace RMVB_konsola.Indeks.R
             return (sum, counter);
         }
 
-        public override List<Urzadzenie> SearchBy(Rectangle rect)
+        public override List<Urzadzenie> SearchBy(Segment rect)
         {
             List<Urzadzenie> result = new List<Urzadzenie>();
 
@@ -225,7 +225,7 @@ namespace RMVB_konsola.Indeks.R
             return null;
         }
 
-        public override (List<int>, decimal, decimal) FindSpaceAggregate(Rectangle rect)
+        public override (List<int>, decimal, decimal) FindSpaceAggregate(Segment rect)
         {
             if (rect.Intersects(mbr) || mbr.Contains(rect))
             {

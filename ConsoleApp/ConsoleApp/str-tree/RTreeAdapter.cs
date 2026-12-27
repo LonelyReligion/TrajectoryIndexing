@@ -40,7 +40,7 @@ namespace RMVB_konsola.Indeks.R
 
         //szukaj
         //zwraca listę urządzeń znajdujących się w zadanym prostokącie
-        internal List<Urzadzenie> szukaj(Rectangle rect)
+        internal List<Urzadzenie> szukaj(Segment rect)
         {
             return drzewo.SearchBy(rect);
         }
@@ -52,7 +52,7 @@ namespace RMVB_konsola.Indeks.R
         }
 
         //zwraca liczbę pomiarów i agregat powierzchniowy (z czego?)
-        internal (List<int> ids, decimal, decimal) szukajAgregatuPowierzchniowego(Rectangle rect)
+        internal (List<int> ids, decimal, decimal) szukajAgregatuPowierzchniowego(Segment rect)
         {
             return drzewo.FindSpaceAggregate(rect);
         }
