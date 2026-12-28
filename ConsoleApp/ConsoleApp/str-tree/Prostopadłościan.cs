@@ -3,24 +3,25 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace RMVB_konsola.Indeks.R
 {
-    public class Segment
+    public class Prostopadłościan
     {
         public decimal XMin;
 
         public decimal YMin;
 
-        public decimal ZMin;
+        public DateTime ZMin;
 
         public decimal XMax;
 
         public decimal YMax;
 
-        public decimal ZMax;
+        public DateTime ZMax;
 
-        public Segment(decimal yMin, decimal xMin, decimal yMax, decimal xMax, decimal zMin, decimal zMax)
+        public Prostopadłościan(DateTime zMin, decimal yMin, decimal xMin, DateTime zMax, decimal yMax, decimal xMax)
         {
             if (xMin > xMax || yMin > yMax || zMin > zMax)
             {
@@ -34,17 +35,17 @@ namespace RMVB_konsola.Indeks.R
             ZMax = zMax;
         }
 
-        public static bool operator ==(Segment a, Segment b) {
+        public static bool operator ==(Prostopadłościan a, Prostopadłościan b) {
             bool wynik = (a.XMin == b.XMin) && (a.XMax == b.XMax) && (a.YMin == b.YMin) && (a.YMax == b.YMax) && (a.ZMin == b.ZMin) && (a.ZMax == b.ZMax);
             return wynik;
         }
 
-        public static bool operator !=(Segment a, Segment b)
+        public static bool operator !=(Prostopadłościan a, Prostopadłościan b)
         {
             return !(a == b);
         }
 
-        public bool Contains(Segment other)
+        public bool Contains(Prostopadłościan other)
         {
             //(rect.YMax >= ch.mbr.YMin) && (rect.YMin <= ch.mbr.YMax) && (rect.XMax >= ch.mbr.XMin) && (rect.XMin <= ch.mbr.XMax)
             return (other.YMax >= YMin) && (other.YMin <= YMax) && (other.XMax >= XMin) && (other.XMin <= XMax);
@@ -56,40 +57,44 @@ namespace RMVB_konsola.Indeks.R
             return XMin <= x && YMin <= y && XMax >= x && YMax >= y;
         }
 
-        public bool Intersects(Segment other)
+        public bool Intersects(Prostopadłościan other)
         {
             return XMin < other.XMax && XMax > other.XMin && YMin < other.YMax && YMax > other.YMin;
         }
 
 
-        public decimal Distance(Segment r)
+        public decimal Distance(Prostopadłościan r)
         {
             decimal xDistance = Math.Max(0, Math.Max(XMin, r.XMin) - Math.Min(XMax, r.XMax));
             decimal yDistance = Math.Max(0, Math.Max(YMin, r.YMin) - Math.Min(YMax, r.YMax));
             return xDistance + yDistance;
         }
 
-        public Segment EnlargedBy(Segment other)
+        public Prostopadłościan EnlargedBy(Prostopadłościan other)
         {
-            return new Segment(
-                Math.Min(XMin, other.XMin),
+            return new Prostopadłościan(
+                (ZMin < other.ZMin ? ZMin : other.ZMin),
                 Math.Min(YMin, other.YMin),
-                Math.Max(XMax, other.XMax),
-                Math.Max(YMax, other.YMax)
+                Math.Min(XMin, other.XMin),
+                (ZMax > other.ZMax ? ZMax : other.ZMax),
+                Math.Max(YMax, other.YMax),
+                Math.Max(XMax, other.XMax)
             );
         }
 
-        public Segment EnlargedBy(decimal x, decimal y)
+        public Prostopadłościan EnlargedBy(decimal x, decimal y, DateTime z)
         {
-            return new Segment(
-                Math.Min(XMin, x),
+            return new Prostopadłościan(
+                (ZMin < z ? ZMin : z),
                 Math.Min(YMin, y),
-                Math.Max(XMax, x),
-                Math.Max(YMax, y)
+                 Math.Min(XMin, x),
+                (ZMax > z ? ZMax : z),
+                Math.Max(YMax, y),
+                Math.Max(XMax, x)
             );
         }
 
-        public void Enlarge(Segment other)
+        public void Enlarge(Prostopadłościan other)
         {
             XMin = Math.Min(XMin, other.XMin);
             YMin = Math.Min(YMin, other.YMin);

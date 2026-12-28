@@ -4,14 +4,21 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ConsoleApp.baza
+namespace ConsoleApp.klasy
 {
     internal class Trajektoria
     {
-        List<(Punkt, DateTime)> lista_punktow = new List<(Punkt, DateTime)>();
-        
-        public void dodaj_punkt(Punkt p, DateTime dt) {
-            lista_punktow.Add((p, dt));
+        Punkt poczatek_podrozy; //zeby bylo widac czy juz zaczelismy czy nie, gdy mamy tylko 1
+        List<Segment> lista_segmentów = new List<Segment>();
+        public void dodaj_punkt(Punkt p) {
+            if (lista_segmentów.Count == 0)
+            {
+                poczatek_podrozy = p;
+            }
+            else 
+            {
+                lista_segmentów.Add(new Segment() { poczatek = lista_segmentów.Last().koniec, koniec = p });
+            }
         }
     }
 }

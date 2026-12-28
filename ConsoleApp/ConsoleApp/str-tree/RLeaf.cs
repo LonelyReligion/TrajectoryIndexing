@@ -20,7 +20,7 @@ namespace RMVB_konsola.Indeks.R
         {
         }
 
-        public RLeaf(Segment r) : base(r)
+        public RLeaf(Prostopadłościan r) : base(r)
         {
 
         }
@@ -96,8 +96,8 @@ namespace RMVB_konsola.Indeks.R
 
             foreach (Urzadzenie dev in devices)
             {
-                decimal distP = pNode.mbr.EnlargedBy(dev.Szerokosc, dev.Dlugosc).Area() - pNode.mbr.Area();
-                decimal distK = kNode.mbr.EnlargedBy(dev.Szerokosc, dev.Dlugosc).Area() - kNode.mbr.Area();
+                decimal distP = pNode.mbr.EnlargedBy(dev.Dlugosc, dev.Szerokosc).Area() - pNode.mbr.Area();
+                decimal distK = kNode.mbr.EnlargedBy(dev.Dlugosc, dev.Szerokosc).Area() - kNode.mbr.Area();
                 decimal diff = Math.Abs(distP - distK);
 
                 if (diff > maxDiff)
@@ -138,7 +138,7 @@ namespace RMVB_konsola.Indeks.R
             return (sum, counter);
         }
 
-        public override List<Urzadzenie> SearchBy(Segment rect)
+        public override List<Urzadzenie> SearchBy(Prostopadłościan rect)
         {
             List<Urzadzenie> result = new List<Urzadzenie>();
 
@@ -165,7 +165,7 @@ namespace RMVB_konsola.Indeks.R
             return result;
         }
 
-        public override (List<int>, decimal, decimal) FindSpaceAggregate(Segment rect)
+        public override (List<int>, decimal, decimal) FindSpaceAggregate(Prostopadłościan rect)
         {
             throw new NotImplementedException();
         }

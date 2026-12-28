@@ -12,7 +12,7 @@ namespace RMVB_konsola.Indeks.R
 {
     public class RTree : RootHandler
     {
-        public static Rectangle ROOTMBR = new Rectangle(49m, 14.07m, 54.5m, 24.09m);
+        public static Prostopadłościan ROOTMBR = new Segment(49m, 14.07m, 54.5m, 24.09m);
 
         private RNode root = new RLeaf(ROOTMBR);
 
@@ -53,7 +53,7 @@ namespace RMVB_konsola.Indeks.R
             root = r;
         }
 
-        public List<Urzadzenie> SearchBy(Rectangle rect)
+        public List<Urzadzenie> SearchBy(Prostopadłościan rect)
         {
             return root.SearchBy(rect);
         }
@@ -63,7 +63,7 @@ namespace RMVB_konsola.Indeks.R
             return root.SearchBy(x, y);
         }
 
-        public (List<int>, decimal, decimal) FindSpaceAggregate(Rectangle rect)
+        public (List<int>, decimal, decimal) FindSpaceAggregate(Prostopadłościan rect)
         {
             List<Urzadzenie> devicesInRect = SearchBy(rect);
 

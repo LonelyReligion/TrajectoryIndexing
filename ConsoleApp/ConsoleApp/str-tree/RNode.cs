@@ -15,7 +15,7 @@ namespace RMVB_konsola.Indeks.R
 
         public static int MAX_ITEM_COUNT = 4;
 
-        public Segment mbr { get; }
+        public Prostopadłościan mbr { get; }
 
         protected SpaceAggregate ostatni_agregat_powierzchniowy;
 
@@ -26,7 +26,7 @@ namespace RMVB_konsola.Indeks.R
             mbr = new Segment(xmin, ymin, xmax, ymax);
         }
 
-        public RNode(Segment r)
+        public RNode(Prostopadłościan r)
         {
             mbr = r;
         }
@@ -54,10 +54,10 @@ namespace RMVB_konsola.Indeks.R
 
         public abstract void SplitEntries(RNode pNode, RNode kNode);
 
-        abstract public List<Urzadzenie> SearchBy(Segment rect);
+        abstract public List<Urzadzenie> SearchBy(Prostopadłościan rect);
 
         abstract public Urzadzenie SearchBy(decimal x, decimal y);
 
-        abstract public (List<int>, decimal, decimal) FindSpaceAggregate(Segment rect);
+        abstract public (List<int>, decimal, decimal) FindSpaceAggregate(Prostopadłościan rect);
     }
 }

@@ -18,11 +18,11 @@ namespace RMVB_konsola.Indeks.R
         public decimal xMax { get; set; }
         public decimal yMax { get; set; }
 
-        private Segment mbr { get; set; }
+        private Prostopadłościan mbr { get; set; }
         public DateTime sATime { get; set; }
         public decimal sAValue { get; set; }
 
-        public SpaceAggregate(Segment r, DateTime dt, decimal v)
+        public SpaceAggregate(Prostopadłościan r, DateTime dt, decimal v)
         {
             mbr = r;
             xMin = r.XMin;

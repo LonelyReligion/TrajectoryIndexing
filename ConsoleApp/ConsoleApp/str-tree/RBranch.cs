@@ -21,7 +21,7 @@ namespace RMVB_konsola.Indeks.R
 
         }
 
-        public RBranch(Segment r) : base(r)
+        public RBranch(Prostopadłościan r) : base(r)
         {
 
         }
@@ -75,7 +75,7 @@ namespace RMVB_konsola.Indeks.R
 
             foreach (var ch in children)
             {
-                decimal enlargement = Math.Abs(ch.mbr.EnlargedBy(dev.Szerokosc, dev.Dlugosc).Area() - ch.mbr.Area());
+                decimal enlargement = Math.Abs(ch.mbr.EnlargedBy(dev.Dlugosc, dev.Szerokosc).Area() - ch.mbr.Area());
 
                 if (enlargement < minEnlargement)
                 {
@@ -191,7 +191,7 @@ namespace RMVB_konsola.Indeks.R
             return (sum, counter);
         }
 
-        public override List<Urzadzenie> SearchBy(Segment rect)
+        public override List<Urzadzenie> SearchBy(Prostopadłościan rect)
         {
             List<Urzadzenie> result = new List<Urzadzenie>();
 
@@ -225,7 +225,7 @@ namespace RMVB_konsola.Indeks.R
             return null;
         }
 
-        public override (List<int>, decimal, decimal) FindSpaceAggregate(Segment rect)
+        public override (List<int>, decimal, decimal) FindSpaceAggregate(Prostopadłościan rect)
         {
             if (rect.Intersects(mbr) || mbr.Contains(rect))
             {
