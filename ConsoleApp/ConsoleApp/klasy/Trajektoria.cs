@@ -8,8 +8,8 @@ namespace ConsoleApp.klasy
 {
     internal class Trajektoria
     {
-        Punkt poczatek_podrozy; //zeby bylo widac czy juz zaczelismy czy nie, gdy mamy tylko 1
-        List<Segment> lista_segmentów = new List<Segment>();
+        Punkt? poczatek_podrozy; //zeby bylo widac czy juz zaczelismy czy nie, gdy mamy tylko 1
+        public virtual ICollection<Segment> lista_segmentów { get; set; } = new List<Segment>();
         public void dodaj_punkt(Punkt p) {
             if (lista_segmentów.Count == 0)
             {

@@ -19,9 +19,9 @@ namespace ConsoleApp.STR
         {
         }
 
-        public void Insert(Urzadzenie dev)
+        public void Insert(Segment s)
         {
-            root.Insert(dev, new TreeWalker(this));
+            root.Insert(s, new TreeWalker(this));
         }
 
         public void AddMeasure(int id, Pomiar p)

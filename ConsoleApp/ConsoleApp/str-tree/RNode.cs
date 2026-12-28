@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ConsoleApp.klasy;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -21,9 +22,9 @@ namespace ConsoleApp.STR
 
         //zwraca liczbe dzieci albo 0 jezeli to lisc
         public abstract int zwrocLiczbeDzieci();
-        public RNode(decimal xmin, decimal ymin, decimal xmax, decimal ymax)
+        public RNode(decimal xmin, decimal ymin, DateTime zmin, decimal xmax, decimal ymax, DateTime zmax)
         {
-            mbr = new Segment(xmin, ymin, xmax, ymax);
+            mbr = new Prostopadłościan(xmin, ymin, zmin, xmax, ymax, zmax);
         }
 
         public RNode(Prostopadłościan r)
@@ -31,7 +32,7 @@ namespace ConsoleApp.STR
             mbr = r;
         }
 
-        public abstract void Insert(Urzadzenie dev, TreeWalker adaptor);
+        public abstract void Insert(Segment dev, TreeWalker adaptor);
 
         public virtual RBranch FindParent(RNode node)
         {

@@ -1,11 +1,12 @@
-﻿using System;
+﻿using ConsoleApp.klasy;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
-namespace ConsoleApp.Indeks.R
+namespace ConsoleApp.STR
 {
     public class Prostopadłościan
     {
@@ -21,7 +22,7 @@ namespace ConsoleApp.Indeks.R
 
         public DateTime ZMax;
 
-        public Prostopadłościan(DateTime zMin, decimal yMin, decimal xMin, DateTime zMax, decimal yMax, decimal xMax)
+        public Prostopadłościan(decimal xMin, decimal yMin, DateTime zMin, decimal xMax, decimal yMax, DateTime zMax)
         {
             if (xMin > xMax || yMin > yMax || zMin > zMax)
             {
@@ -33,6 +34,17 @@ namespace ConsoleApp.Indeks.R
             YMax = yMax;
             ZMin = zMin;
             ZMax = zMax;
+        }
+
+        public Prostopadłościan(Segment seg)
+        {
+            XMin = (seg.poczatek.Dlugosc < seg.koniec.Dlugosc ? seg.poczatek.Dlugosc : seg.koniec.Dlugosc);
+            YMin = (seg.poczatek.Szerokosc < seg.koniec.Szerokosc ? seg.poczatek.Szerokosc : seg.koniec.Szerokosc);
+            ZMin = (seg.poczatek.t < seg.koniec.t ? seg.poczatek.t : seg.koniec.t);
+
+            XMax = (seg.poczatek.Dlugosc > seg.koniec.Dlugosc ? seg.poczatek.Dlugosc : seg.koniec.Dlugosc);
+            YMax = (seg.poczatek.Szerokosc > seg.koniec.Szerokosc ? seg.poczatek.Szerokosc : seg.koniec.Szerokosc);
+            ZMax = (seg.poczatek.t > seg.koniec.t ? seg.poczatek.t : seg.koniec.t);
         }
 
         public static bool operator ==(Prostopadłościan a, Prostopadłościan b) {
@@ -47,14 +59,13 @@ namespace ConsoleApp.Indeks.R
 
         public bool Contains(Prostopadłościan other)
         {
-            //(rect.YMax >= ch.mbr.YMin) && (rect.YMin <= ch.mbr.YMax) && (rect.XMax >= ch.mbr.XMin) && (rect.XMin <= ch.mbr.XMax)
-            return (other.YMax >= YMin) && (other.YMin <= YMax) && (other.XMax >= XMin) && (other.XMin <= XMax);
-            //return XMin <= other.XMin && YMin <= other.YMin && XMax >= other.XMax && YMax >= other.YMax;
+            return (other.YMax >= YMin) && (other.YMin <= YMax) && (other.XMax >= XMin) && (other.XMin <= XMax) && (other.ZMax >= ZMin) && (other.ZMin <= ZMax);
         }
 
-        public bool Contains(decimal x, decimal y)
+        public bool Contains(Segment segment)
         {
-            return XMin <= x && YMin <= y && XMax >= x && YMax >= y;
+            Prostopadłościan z_segmentu = new Prostopadłościan(segment);   
+            return Contains(z_segmentu);
         }
 
         public bool Intersects(Prostopadłościan other)
@@ -73,24 +84,24 @@ namespace ConsoleApp.Indeks.R
         public Prostopadłościan EnlargedBy(Prostopadłościan other)
         {
             return new Prostopadłościan(
-                (ZMin < other.ZMin ? ZMin : other.ZMin),
-                Math.Min(YMin, other.YMin),
                 Math.Min(XMin, other.XMin),
-                (ZMax > other.ZMax ? ZMax : other.ZMax),
+                Math.Min(YMin, other.YMin),
+                (ZMin < other.ZMin ? ZMin : other.ZMin),
+                Math.Max(XMax, other.XMax),
                 Math.Max(YMax, other.YMax),
-                Math.Max(XMax, other.XMax)
+                (ZMax > other.ZMax ? ZMax : other.ZMax)
             );
         }
 
         public Prostopadłościan EnlargedBy(decimal x, decimal y, DateTime z)
         {
             return new Prostopadłościan(
-                (ZMin < z ? ZMin : z),
+                Math.Min(XMin, x),
                 Math.Min(YMin, y),
-                 Math.Min(XMin, x),
-                (ZMax > z ? ZMax : z),
+                (ZMin < z ? ZMin : z),
+                Math.Max(XMax, x),
                 Math.Max(YMax, y),
-                Math.Max(XMax, x)
+                (ZMax > z ? ZMax : z)
             );
         }
 

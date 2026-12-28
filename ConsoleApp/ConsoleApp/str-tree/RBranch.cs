@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ConsoleApp.klasy;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -60,11 +61,11 @@ namespace ConsoleApp.STR
             return this;
         }
 
-        public override void Insert(Urzadzenie dev, TreeWalker adaptor)
+        public override void Insert(Segment segment, TreeWalker adaptor)
         {
             foreach (var ch in children)
             {
-                if (ch.mbr.Contains(dev.Szerokosc, dev.Dlugosc))
+                if (ch.mbr.Contains(dev.z, dev.Dlugosc, ))
                 {
                     ch.Insert(dev, adaptor);
                     return;
