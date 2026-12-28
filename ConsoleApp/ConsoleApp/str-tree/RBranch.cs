@@ -65,9 +65,9 @@ namespace ConsoleApp.STR
         {
             foreach (var ch in children)
             {
-                if (ch.mbr.Contains(dev.z, dev.Dlugosc, ))
+                if (ch.mbb.Contains(segment))
                 {
-                    ch.Insert(dev, adaptor);
+                    ch.Insert(segment, adaptor);
                     return;
                 }
             }
@@ -76,7 +76,7 @@ namespace ConsoleApp.STR
 
             foreach (var ch in children)
             {
-                decimal enlargement = Math.Abs(ch.mbr.EnlargedBy(dev.Dlugosc, dev.Szerokosc).Area() - ch.mbr.Area());
+                decimal enlargement = Math.Abs(ch.mbb.EnlargedBy(new Prostopadłościan(segment)).Area() - ch.mbb.Area());
 
                 if (enlargement < minEnlargement)
                 {
@@ -84,13 +84,13 @@ namespace ConsoleApp.STR
                     minimal = ch;
                 }
             }
-            minimal.mbr.Enlarge(dev.Dlugosc, dev.Szerokosc);
-            minimal.Insert(dev, adaptor);
+            minimal.mbb.Enlarge(new Prostopadłościan(segment));
+            minimal.Insert(segment, adaptor);
         }
 
         public override decimal Distance(int i, int j)
         {
-            return children[i].mbr.Distance(children[j].mbr);
+            return children[i].mbb.Distance(children[j].mbb);
         }
 
         public void Add(RNode node)
@@ -125,8 +125,8 @@ namespace ConsoleApp.STR
             foreach (RNode ch in children)
             {
 
-                decimal distP = pNode.mbr.EnlargedBy(ch.mbr).Area() - pNode.mbr.Area();
-                decimal distK = kNode.mbr.EnlargedBy(ch.mbr).Area() - kNode.mbr.Area();
+                decimal distP = pNode.mbb.EnlargedBy(ch.mbb).Area() - pNode.mbb.Area();
+                decimal distK = kNode.mbb.EnlargedBy(ch.mbb).Area() - kNode.mbb.Area();
                 decimal diff = Math.Abs(distP - distK);
 
                 if (diff > maxDiff)
@@ -149,61 +149,32 @@ namespace ConsoleApp.STR
 
         public override void UpdateMBR()
         {
-            mbr.XMin = decimal.MaxValue;
-            mbr.YMin = decimal.MaxValue;
-            mbr.XMax = decimal.MinValue;
-            mbr.YMax = decimal.MinValue;
+            mbb.XMin = decimal.MaxValue;
+            mbb.YMin = decimal.MaxValue;
+            mbb.XMax = decimal.MinValue;
+            mbb.YMax = decimal.MinValue;
 
             foreach (RNode ch in children)
             {
-                mbr.XMin = Math.Min(mbr.XMin, ch.mbr.XMin);
-                mbr.YMin = Math.Min(mbr.YMin, ch.mbr.YMin);
-                mbr.XMax = Math.Max(mbr.XMax, ch.mbr.XMax);
-                mbr.YMax = Math.Max(mbr.YMax, ch.mbr.YMax);
+                mbb.XMin = Math.Min(mbb.XMin, ch.mbb.XMin);
+                mbb.YMin = Math.Min(mbb.YMin, ch.mbb.YMin);
+                mbb.XMax = Math.Max(mbb.XMax, ch.mbb.XMax);
+                mbb.YMax = Math.Max(mbb.YMax, ch.mbb.YMax);
             }
         }
 
-        SpaceAggregate ostatni_agregat_powierzchniowy;
-        public override (double, int) SpaceAggregate(Repo repository)
-        {
-            double sum = 0;
-            int counter = 0;
-            foreach (RNode ch in children)
-            {
-                // test
-                //Parallel.ForEach(children, ch =>
-                //{
-                //
-                (double, int) res = ch.SpaceAggregate(repository);
-                if (res.Item2 > 0)
-                {
-                    sum += res.Item1;
-                    counter += res.Item2;
-                }
-            }
-            //});
-
-            if (counter > 0)
-            {
-                decimal valueSpaceAggregate = (decimal)sum / counter;
-                base.ostatni_agregat_powierzchniowy = new SpaceAggregate(mbr, DateTime.Now, valueSpaceAggregate);
-            }
-
-            return (sum, counter);
-        }
-
-        public override List<Urzadzenie> SearchBy(Prostopadłościan rect)
+        public override List<Segment> SearchBy(Prostopadłościan rect)
         {
             List<Urzadzenie> result = new List<Urzadzenie>();
 
             foreach (RNode ch in children)
             {
-                if(ch.mbr.YMin == 52.00m && ch.mbr.YMax == 52.00m)
+                if(ch.mbb.YMin == 52.00m && ch.mbb.YMax == 52.00m)
                 {
                     ;
                 }
-                bool intersects = rect.Intersects(ch.mbr);
-                bool contains = ch.mbr.Contains(rect);
+                bool intersects = rect.Intersects(ch.mbb);
+                bool contains = ch.mbb.Contains(rect);
                 if ( intersects || contains )
                 {
                     result.AddRange(ch.SearchBy(rect));
@@ -212,32 +183,44 @@ namespace ConsoleApp.STR
             return result;
         }
 
-        public override Urzadzenie SearchBy(decimal x, decimal y)
+        public override List<Trajektoria> SearchBy(Prostopadłościan rect)
         {
-            if (mbr.Contains(x, y))
+            List<Urzadzenie> result = new List<Urzadzenie>();
+
+            foreach (RNode ch in children)
             {
-                foreach (RNode ch in children)
+                if (ch.mbb.YMin == 52.00m && ch.mbb.YMax == 52.00m)
                 {
-                    Urzadzenie wynikowe = ch.SearchBy(x, y);
-                    if (wynikowe != null)
-                        return wynikowe;
+                    ;
+                }
+                bool intersects = rect.Intersects(ch.mbb);
+                bool contains = ch.mbb.Contains(rect);
+                if (intersects || contains)
+                {
+                    result.AddRange(ch.SearchBy(rect));
                 }
             }
-            return null;
+            return result;
         }
 
-        public override (List<int>, decimal, decimal) FindSpaceAggregate(Prostopadłościan rect)
+        public override List<Trajektoria> SearchBy(Rectangle rect)
         {
-            if (rect.Intersects(mbr) || mbr.Contains(rect))
+            List<Urzadzenie> result = new List<Urzadzenie>();
+
+            foreach (RNode ch in children)
             {
-                if (rect == mbr) { 
-                
+                if (ch.mbb.YMin == 52.00m && ch.mbb.YMax == 52.00m)
+                {
+                    ;
                 }
-                return (new List<int>(), 0m, 0m); //tmp, zeby sprawdzic czy sie kompiluje
+                bool intersects = rect.Intersects(ch.mbb);
+                bool contains = ch.mbb.Contains(rect);
+                if (intersects || contains)
+                {
+                    result.AddRange(ch.SearchBy(rect));
+                }
             }
-            else {
-                return (new List<int>(), 0m, 0m);   
-            }
+            return result;
         }
     }
 }

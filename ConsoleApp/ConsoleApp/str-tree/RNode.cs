@@ -16,7 +16,7 @@ namespace ConsoleApp.STR
 
         public static int MAX_ITEM_COUNT = 4;
 
-        public Prostopadłościan mbr { get; }
+        public Prostopadłościan mbb { get; }
 
         protected SpaceAggregate ostatni_agregat_powierzchniowy;
 
@@ -24,12 +24,12 @@ namespace ConsoleApp.STR
         public abstract int zwrocLiczbeDzieci();
         public RNode(decimal xmin, decimal ymin, DateTime zmin, decimal xmax, decimal ymax, DateTime zmax)
         {
-            mbr = new Prostopadłościan(xmin, ymin, zmin, xmax, ymax, zmax);
+            mbb = new Prostopadłościan(xmin, ymin, zmin, xmax, ymax, zmax);
         }
 
         public RNode(Prostopadłościan r)
         {
-            mbr = r;
+            mbb = r;
         }
 
         public abstract void Insert(Segment dev, TreeWalker adaptor);

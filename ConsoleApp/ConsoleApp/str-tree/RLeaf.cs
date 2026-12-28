@@ -73,17 +73,17 @@ namespace ConsoleApp.STR
 
         public override void UpdateMBR()
         {
-            mbr.XMin = decimal.MaxValue;
-            mbr.YMin = decimal.MaxValue;
-            mbr.XMax = decimal.MinValue;
-            mbr.YMax = decimal.MinValue;
+            mbb.XMin = decimal.MaxValue;
+            mbb.YMin = decimal.MaxValue;
+            mbb.XMax = decimal.MinValue;
+            mbb.YMax = decimal.MinValue;
 
             foreach (Urzadzenie dev in devices)
             {
-                mbr.XMin = Math.Min(mbr.XMin, dev.Dlugosc);
-                mbr.YMin = Math.Min(mbr.YMin, dev.Szerokosc);
-                mbr.XMax = Math.Max(mbr.XMax, dev.Dlugosc);
-                mbr.YMax = Math.Max(mbr.YMax, dev.Szerokosc);
+                mbb.XMin = Math.Min(mbb.XMin, dev.Dlugosc);
+                mbb.YMin = Math.Min(mbb.YMin, dev.Szerokosc);
+                mbb.XMax = Math.Max(mbb.XMax, dev.Dlugosc);
+                mbb.YMax = Math.Max(mbb.YMax, dev.Szerokosc);
             }
 
         }
@@ -96,8 +96,8 @@ namespace ConsoleApp.STR
 
             foreach (Urzadzenie dev in devices)
             {
-                decimal distP = pNode.mbr.EnlargedBy(dev.Dlugosc, dev.Szerokosc).Area() - pNode.mbr.Area();
-                decimal distK = kNode.mbr.EnlargedBy(dev.Dlugosc, dev.Szerokosc).Area() - kNode.mbr.Area();
+                decimal distP = pNode.mbb.EnlargedBy(dev.Dlugosc, dev.Szerokosc).Area() - pNode.mbb.Area();
+                decimal distK = kNode.mbb.EnlargedBy(dev.Dlugosc, dev.Szerokosc).Area() - kNode.mbb.Area();
                 decimal diff = Math.Abs(distP - distK);
 
                 if (diff > maxDiff)
@@ -133,7 +133,7 @@ namespace ConsoleApp.STR
             if (counter > 0)
             {
                 decimal valueSpaceAggregate = (decimal)sum / counter;
-                ostatni_agregat_powierzchniowy = new SpaceAggregate(mbr, DateTime.Now, valueSpaceAggregate);
+                ostatni_agregat_powierzchniowy = new SpaceAggregate(mbb, DateTime.Now, valueSpaceAggregate);
             }
             return (sum, counter);
         }
