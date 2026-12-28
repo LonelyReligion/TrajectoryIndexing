@@ -24,24 +24,6 @@ namespace ConsoleApp.STR
             root.Insert(s, new TreeWalker(this));
         }
 
-        public void AddMeasure(int id, Pomiar p)
-        {
-            Urzadzenie dev = repository.pobierzUrzadzenia()[id];
-            if (dev != null)
-            {
-                dev.AddMeasure(p, repository);
-            }
-        }
-
-        public void AddMeasure(int ix, DateTime t, decimal v)
-        {
-            Urzadzenie dev = repository.pobierzUrzadzenia()[ix];
-            if (dev != null)
-            {
-                dev.AddMeasure(t, v, repository);
-            }
-        }
-
         public RNode ProvideRoot()
         {
             return root;
@@ -52,80 +34,21 @@ namespace ConsoleApp.STR
             root = r;
         }
 
-        public List<Urzadzenie> SearchBy(Prostopadłościan rect)
+        public List<Segment> SearchBy(Prostopadłościan prost)
         {
-            return root.SearchBy(rect);
+            return root.SearchBy(prost);
         }
 
-        public Urzadzenie SearchBy(decimal x, decimal y)
+        public List<Trajektoria> SearchBy(Prostopadłościan prost)
+        {
+            return root.SearchBy(prost);
+        }
+
+        public List<Trajektoria> SearchBy(Rectangle rect)
         {
             return root.SearchBy(x, y);
         }
 
-        public (List<int>, decimal, decimal) FindSpaceAggregate(Prostopadłościan rect)
-        {
-            List<Urzadzenie> devicesInRect = SearchBy(rect);
-
-            decimal sum = 0;
-            decimal liczba_pomiarow = 0;
-
-            foreach (Urzadzenie device in devicesInRect)
-            {
-                (int liczba, decimal do_dodania) = device.get_liczba_suma();
-                sum += do_dodania;
-                liczba_pomiarow += liczba;
-            }
-
-            List<int> ids = devicesInRect.Select((o) => o.UrzadzenieID).ToList();
-            if (liczba_pomiarow != 0)
-                return (ids, liczba_pomiarow, sum / liczba_pomiarow);
-            else
-                return (ids, 0m, 0m);
-        }
-
-        //
-/*        public (List<int>, decimal, decimal) FindSpaceAggregate(Rectangle rect)
-        {
-            return root.FindSpaceAggregate(rect);
-        }*/
-        //
-
-        public void SpaceAggregate()
-        {
-            using (var ctx = new Kontekst())
-            {
-                if (ctx.Pomiary.Count() != 0)
-                {
-                    //Stopwatch stopwatch = Stopwatch.StartNew();
-
-                    root.SpaceAggregate(repository);
-
-                    //long czas = stopwatch.ElapsedMilliseconds;
-                    //Console.WriteLine("Czas potrzebny na agregowanie powierzchniowe: " + czas);
-                }
-            }
-        }
-
-        public decimal GetTimeAggregate(decimal x, decimal y)
-        {
-            Urzadzenie dev = SearchBy(x, y);
-            decimal result = dev.GetTimeAggregate();
-            return result;
-        }
-
-        public int GtDeviceCout()
-        {
-            return repository.pobierzUrzadzenia().Count;
-        }
-
-        internal void RemoveMeasure(int id, Pomiar p)
-        {
-            Urzadzenie dev = repository.pobierzUrzadzenia()[id];
-            if (dev != null)
-            {
-                dev.RemoveMeasure(p, repository);
-            }
-        }
     }
 
 
