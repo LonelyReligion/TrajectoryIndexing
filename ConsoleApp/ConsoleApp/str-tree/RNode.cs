@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 
 
-namespace RMVB_konsola.Indeks.R
+namespace ConsoleApp.STR
 {
 
     abstract public class RNode

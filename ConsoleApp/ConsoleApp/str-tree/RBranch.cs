@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using static System.Net.Mime.MediaTypeNames;
 
-namespace RMVB_konsola.Indeks.R
+namespace ConsoleApp.STR
 {
     public class RBranch : RNode
     {

@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
-namespace RMVB_konsola.Indeks.R
+namespace ConsoleApp.Indeks.R
 {
     public class Prostopadłościan
     {

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RMVB_konsola.Indeks.R
+namespace ConsoleApp.STR
 {
     public class TimeAggregate
     {

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using RMVB_konsola.baza;
+using ConsoleApp.klasy;
 
-namespace RMVB_konsola.Indeks.R
+namespace ConsoleApp.STR
 {
     internal class RTreeAdapter
     {

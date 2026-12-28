@@ -5,10 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using RMVB_konsola.baza;
-using RMVB_konsola.R;
+using ConsoleApp.klasy;
 
-namespace RMVB_konsola.Indeks.R
+namespace ConsoleApp.STR
 {
     public class RTree : RootHandler
     {
