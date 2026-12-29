@@ -181,7 +181,7 @@ namespace ConsoleApp.STR
 
         public override List<Trajektoria> SearchBy(Prostopadłościan rect)
         {
-            List<Urzadzenie> result = new List<Urzadzenie>();
+            List<Segment> result = new List<Segment>();
 
             foreach (RNode ch in children)
             {
@@ -197,7 +197,7 @@ namespace ConsoleApp.STR
 
         public override List<Trajektoria> SearchBy(Rectangle rect)
         {
-            List<Urzadzenie> result = new List<Urzadzenie>();
+            List<Segment> result = new List<Segment>();
 
             foreach (RNode ch in children)
             {

@@ -70,7 +70,7 @@ namespace ConsoleApp.STR
 
         public bool Intersects(Prostopadłościan other)
         {
-            return XMin < other.XMax && XMax > other.XMin && YMin < other.YMax && YMax > other.YMin;
+            return XMin < other.XMax && XMax > other.XMin && YMin < other.YMax && YMax > other.YMin && ZMin < other.ZMax && ZMax > other.ZMin;
         }
 
 
