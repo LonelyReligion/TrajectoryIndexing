@@ -172,6 +172,22 @@ namespace ConsoleApp.STR
             }
         }
 
+        public override List<Segment> SearchBy(Rectangle rect)
+        {
+            List<Segment> result = new List<Segment>();
+
+            foreach (RNode ch in children)
+            {
+                bool intersects = rect.Intersects(ch.mbb);
+                bool contains = ch.mbb.Contains(rect);
+                if (intersects || contains)
+                {
+                    result.AddRange(ch.SearchBy(rect));
+                }
+            }
+            return result;
+        }
+
         public override List<Segment> SearchBy(Prostopadłościan box)
         {
             List<Segment> result = new List<Segment>();
@@ -190,7 +206,7 @@ namespace ConsoleApp.STR
 
         public override List<Trajektoria> SearchForIntersectingTrajectories(Prostopadłościan box)
         {
-            List<Segment> result = new List<Segment>();
+            List<Trajektoria> result = new List<Trajektoria>();
 
             foreach (RNode ch in children)
             {
@@ -206,7 +222,7 @@ namespace ConsoleApp.STR
 
         public override List<Trajektoria> SearchForIntersectingTrajectories(Rectangle rect)
         {
-            List<Segment> result = new List<Segment>();
+            List<Trajektoria> result = new List<Trajektoria>();
 
             foreach (RNode ch in children)
             {
@@ -214,7 +230,7 @@ namespace ConsoleApp.STR
                 bool contains = ch.mbb.Contains(rect);
                 if (intersects || contains)
                 {
-                    result.AddRange(ch.SearchBy(rect));
+                    result.AddRange(ch.SearchForIntersectingTrajectories(rect));
                 }
             }
             return result;

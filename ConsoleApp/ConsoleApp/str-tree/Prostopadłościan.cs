@@ -57,11 +57,15 @@ namespace ConsoleApp.STR
             return !(a == b);
         }
 
+        //ignorujemy wymiar czasu
+        public bool Contains(Rectangle other)
+        {
+            return (other.YMax >= YMin) && (other.YMin <= YMax) && (other.XMax >= XMin) && (other.XMin <= XMax);
+        }
         public bool Contains(Prostopadłościan other)
         {
             return (other.YMax >= YMin) && (other.YMin <= YMax) && (other.XMax >= XMin) && (other.XMin <= XMax) && (other.ZMax >= ZMin) && (other.ZMin <= ZMax);
         }
-
         public bool Contains(Segment segment)
         {
             Prostopadłościan z_segmentu = new Prostopadłościan(segment);   

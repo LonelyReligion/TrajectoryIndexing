@@ -54,6 +54,12 @@ namespace ConsoleApp.STR
             return XMin < other.XMax && XMax > other.XMin && YMin < other.YMax && YMax > other.YMin;
         }
 
+        //ignorujemy wymiar czasu
+        public bool Intersects(Prostopadłościan other)
+        {
+            return XMin < other.XMax && XMax > other.XMin && YMin < other.YMax && YMax > other.YMin;
+        }
+
 
         public decimal Distance(Rectangle r)
         {

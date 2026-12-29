@@ -51,15 +51,12 @@ namespace ConsoleApp.STR
 
         public abstract RNode RemoveEntry(int index);
 
-        public abstract (double, int) SpaceAggregate(Repo repository);
 
         public abstract void SplitEntries(RNode pNode, RNode kNode);
 
         abstract public List<Segment> SearchBy(Prostopadłościan box);
+        abstract public List<Segment> SearchBy(Rectangle rect);
         abstract public List<Trajektoria> SearchForIntersectingTrajectories(Prostopadłościan box);
         abstract public List<Trajektoria> SearchForIntersectingTrajectories(Rectangle rect);
-        abstract public Urzadzenie SearchBy(decimal x, decimal y);
-
-        abstract public (List<int>, decimal, decimal) FindSpaceAggregate(Prostopadłościan rect);
     }
 }
