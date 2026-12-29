@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ConsoleApp.klasy;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.ConstrainedExecution;
@@ -10,13 +11,13 @@ namespace ConsoleApp.STR
     internal class RLeaf : RNode
     {
 
-        private List<Urzadzenie> devices = new List<Urzadzenie>();
+        private List<Segment> segmenty = new List<Segment>();
 
         public override int zwrocLiczbeDzieci()
         {
             return 0;
         }
-        public RLeaf(decimal xmin, decimal ymin, decimal xmax, decimal ymax) : base(xmin, ymin, xmax, ymax)
+        public RLeaf(decimal xmin, decimal ymin, DateTime dtmin, decimal xmax, decimal ymax, DateTime dtmax) : base(xmin, ymin, dtmin, xmax, ymax, dtmax)
         {
         }
 
@@ -27,44 +28,67 @@ namespace ConsoleApp.STR
 
         public override int EntriesCount()
         {
-            return devices.Count;
+            return segmenty.Count;
         }
 
         public override RNode Clone()
         {
-            return new RLeaf(0, 0, 0, 0);
+            //po wywołaniu tej fcji jest zaraz wywoływana UpdateMBR, która ustala wartości x y t
+            //podane tutaj wartości nie mają znaczenia
+            return new RLeaf(0, 0, DateTime.MinValue, 0, 0, DateTime.MaxValue);
         }
 
-        public void Add(Urzadzenie dev)
+        public void Add(Segment seg)
         {
-            devices.Add(dev);
+            segmenty.Add(seg);
         }
 
 
         public override RNode MoveEntry(RNode destination, int index)
         {
             RLeaf dest = (RLeaf)destination;
-            dest.devices.Add(devices[index]);
+            dest.segmenty.Add(segmenty[index]);
             return this;
         }
 
         public override RNode RemoveEntry(int index)
         {
-            devices.RemoveAt(index);
+            segmenty.RemoveAt(index);
             return this;
         }
 
         public override decimal Distance(int i, int j)
         {
-            decimal xDistance = Math.Max(devices[i].Dlugosc, devices[j].Dlugosc);
-            decimal yDistance = Math.Max(devices[i].Szerokosc, devices[j].Szerokosc);
-            return xDistance + yDistance;
+            //metryka taksówkarska
+            //obliczamy srodki bryl
+            //bryla i
+            decimal x_1 = (segmenty[i].poczatek.Dlugosc + segmenty[i].koniec.Dlugosc) / 2;
+            decimal y_1 = (segmenty[i].poczatek.Szerokosc + segmenty[i].koniec.Szerokosc) / 2;
+            
+            //w dniach, sekundach? miesiacach? czy jezeli sa w innym czasie to jest sens je łączyć?
+            //no nie, ale teraz robimy wersje do poprawy zgodnie z dokumentem
+            //minuta dla np autobusow wydaje mi sie rozsadna, ale x i y sa w stopniach to podziele na 100 zeby impakt nie byl za duzy moze 
+            decimal t_1 = ((segmenty[i].poczatek.t.Minute + segmenty[i].koniec.t.Minute) / 2)/100;
+
+            //bryla j
+            decimal x_2 = (segmenty[j].poczatek.Dlugosc + segmenty[j].koniec.Dlugosc) / 2;
+            decimal y_2 = (segmenty[j].poczatek.Szerokosc + segmenty[j].koniec.Szerokosc) / 2;
+
+            //w dniach, sekundach? miesiacach? czy jezeli sa w innym czasie to jest sens je łączyć?
+            //no nie, ale teraz robimy wersje do poprawy zgodnie z dokumentem
+            //minuta dla np autobusow wydaje mi sie rozsadna, ale x i y sa w stopniach to podziele na 100 zeby impakt nie byl za duzy moze 
+            decimal t_2 = ((segmenty[j].poczatek.t.Minute + segmenty[j].koniec.t.Minute) / 2) / 100;
+
+            decimal xDistance = Math.Max(x_1, x_2);
+            decimal yDistance = Math.Max(y_1, y_2);
+            decimal tDistance = Math.Max(t_1, t_2);
+            return xDistance + yDistance + tDistance;
         }
 
         public override void Insert(Urzadzenie dev, TreeWalker adaptor)
         {
-            devices.Add(dev);
-            if (devices.Count > MAX_ITEM_COUNT)
+            segmenty.Add(dev);
+            if (segmenty.Count > MAX_ITEM_COUNT)
             {
                 adaptor.Split(this);
 
@@ -78,7 +102,7 @@ namespace ConsoleApp.STR
             mbb.XMax = decimal.MinValue;
             mbb.YMax = decimal.MinValue;
 
-            foreach (Urzadzenie dev in devices)
+            foreach (Urzadzenie dev in segmenty)
             {
                 mbb.XMin = Math.Min(mbb.XMin, dev.Dlugosc);
                 mbb.YMin = Math.Min(mbb.YMin, dev.Szerokosc);
@@ -94,7 +118,7 @@ namespace ConsoleApp.STR
             Urzadzenie devToAdd = null;
             RLeaf destination = (RLeaf)pNode;
 
-            foreach (Urzadzenie dev in devices)
+            foreach (Urzadzenie dev in segmenty)
             {
                 decimal distP = pNode.mbb.EnlargedBy(dev.Dlugosc, dev.Szerokosc).Area() - pNode.mbb.Area();
                 decimal distK = kNode.mbb.EnlargedBy(dev.Dlugosc, dev.Szerokosc).Area() - kNode.mbb.Area();
@@ -115,14 +139,14 @@ namespace ConsoleApp.STR
                 }
             }
             destination.Add(devToAdd);
-            devices.Remove(devToAdd);
+            segmenty.Remove(devToAdd);
         }
 
         public override (double, int) SpaceAggregate(Repo repository)
         {
             double sum = 0;
             int counter = 0;
-            foreach (Urzadzenie dev in devices)
+            foreach (Urzadzenie dev in segmenty)
             {
                 if (dev.IsMeasurementValid())
                 {
@@ -142,7 +166,7 @@ namespace ConsoleApp.STR
         {
             List<Urzadzenie> result = new List<Urzadzenie>();
 
-            foreach (Urzadzenie dev in devices)
+            foreach (Urzadzenie dev in segmenty)
             {
                 if (rect.Contains(dev.Dlugosc, dev.Szerokosc))
                 {
@@ -155,7 +179,7 @@ namespace ConsoleApp.STR
         public override Urzadzenie SearchBy(decimal x, decimal y)
         {
             Urzadzenie result = null;
-            foreach (Urzadzenie dev in devices)
+            foreach (Urzadzenie dev in segmenty)
             {
                 if (Equals(x, dev.Dlugosc) && Equals(y, dev.Szerokosc))
                 {
