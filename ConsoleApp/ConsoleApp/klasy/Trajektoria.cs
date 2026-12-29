@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ConsoleApp.klasy
 {
-    internal class Trajektoria
+    public class Trajektoria
     {
         Punkt? poczatek_podrozy; //zeby bylo widac czy juz zaczelismy czy nie, gdy mamy tylko 1
         public virtual ICollection<Segment> lista_segmentów { get; set; } = new List<Segment>();

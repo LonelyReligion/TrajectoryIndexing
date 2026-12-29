@@ -68,6 +68,7 @@ namespace ConsoleApp.STR
 
             RNode pNode = node.Clone();
             RNode kNode = node.Clone();
+
             node.MoveEntry(pNode, p0).MoveEntry(kNode, k0);
             pNode.UpdateMBR();
             kNode.UpdateMBR();

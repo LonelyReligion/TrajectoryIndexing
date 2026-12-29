@@ -17,7 +17,7 @@ namespace ConsoleApp.STR
         {
             return children.Count;
         }
-        public RBranch(decimal xmin, decimal ymin, decimal xmax, decimal ymax) : base(xmin, ymin, xmax, ymax)
+        public RBranch(decimal xmin, decimal ymin, DateTime dtmin, decimal xmax, decimal ymax, DateTime dtmax) : base(xmin, ymin, dtmin, xmax, ymax, dtmax)
         {
 
         }
@@ -39,7 +39,9 @@ namespace ConsoleApp.STR
 
         public override RNode Clone()
         {
-            return new RBranch(0, 0, 0, 0);
+            //po wywołaniu tej fcji jest zaraz wywoływana UpdateMBR, która ustala wartości x y t
+            //podane tutaj wartości nie mają znaczenia
+            return new RBranch(0, 0, DateTime.MaxValue, 0, 0,  DateTime.MinValue);
         }
 
         public override RNode MoveEntry(RNode destination, int index)
@@ -151,51 +153,58 @@ namespace ConsoleApp.STR
         {
             mbb.XMin = decimal.MaxValue;
             mbb.YMin = decimal.MaxValue;
+            mbb.ZMin = DateTime.MaxValue;
+
             mbb.XMax = decimal.MinValue;
             mbb.YMax = decimal.MinValue;
+            mbb.ZMax = DateTime.MinValue;
 
             foreach (RNode ch in children)
             {
                 mbb.XMin = Math.Min(mbb.XMin, ch.mbb.XMin);
                 mbb.YMin = Math.Min(mbb.YMin, ch.mbb.YMin);
+                mbb.ZMin = (mbb.ZMin < ch.mbb.ZMin ? mbb.ZMin : ch.mbb.ZMin); 
+
                 mbb.XMax = Math.Max(mbb.XMax, ch.mbb.XMax);
                 mbb.YMax = Math.Max(mbb.YMax, ch.mbb.YMax);
+                mbb.ZMax = (mbb.ZMax > ch.mbb.ZMax ? mbb.ZMax : ch.mbb.ZMax);
+
             }
         }
 
-        public override List<Segment> SearchBy(Prostopadłościan rect)
+        public override List<Segment> SearchBy(Prostopadłościan box)
         {
             List<Segment> result = new List<Segment>();
 
             foreach (RNode ch in children)
             {
-                bool intersects = rect.Intersects(ch.mbb);
-                bool contains = ch.mbb.Contains(rect);
+                bool intersects = box.Intersects(ch.mbb);
+                bool contains = ch.mbb.Contains(box);
                 if ( intersects || contains )
                 {
-                    result.AddRange(ch.SearchBy(rect));
+                    result.AddRange(ch.SearchBy(box));
                 }
             }
             return result;
         }
 
-        public override List<Trajektoria> SearchBy(Prostopadłościan rect)
+        public override List<Trajektoria> SearchForIntersectingTrajectories(Prostopadłościan box)
         {
             List<Segment> result = new List<Segment>();
 
             foreach (RNode ch in children)
             {
-                bool intersects = rect.Intersects(ch.mbb);
-                bool contains = ch.mbb.Contains(rect);
+                bool intersects = box.Intersects(ch.mbb);
+                bool contains = ch.mbb.Contains(box);
                 if (intersects || contains)
                 {
-                    result.AddRange(ch.SearchBy(rect));
+                    result.AddRange(ch.SearchForIntersectingTrajectories(box));
                 }
             }
             return result;
         }
 
-        public override List<Trajektoria> SearchBy(Rectangle rect)
+        public override List<Trajektoria> SearchForIntersectingTrajectories(Rectangle rect)
         {
             List<Segment> result = new List<Segment>();
 
