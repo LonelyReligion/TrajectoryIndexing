@@ -11,7 +11,7 @@ namespace ConsoleApp.STR
 {
     public class RTree : RootHandler
     {
-        public static Prostopadłościan ROOTMBR = new Segment(49m, 14.07m, 54.5m, 24.09m);
+        public static Prostopadłościan ROOTMBR = new Prostopadłościan(14.07m, 49m, DateTime.MinValue, 24.09m, 54.5m, DateTime.MaxValue);
 
         private RNode root = new RLeaf(ROOTMBR);
 

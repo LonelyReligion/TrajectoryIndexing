@@ -165,14 +165,10 @@ namespace ConsoleApp.STR
 
         public override List<Segment> SearchBy(Prostopadłościan rect)
         {
-            List<Urzadzenie> result = new List<Urzadzenie>();
+            List<Segment> result = new List<Segment>();
 
             foreach (RNode ch in children)
             {
-                if(ch.mbb.YMin == 52.00m && ch.mbb.YMax == 52.00m)
-                {
-                    ;
-                }
                 bool intersects = rect.Intersects(ch.mbb);
                 bool contains = ch.mbb.Contains(rect);
                 if ( intersects || contains )
@@ -189,10 +185,6 @@ namespace ConsoleApp.STR
 
             foreach (RNode ch in children)
             {
-                if (ch.mbb.YMin == 52.00m && ch.mbb.YMax == 52.00m)
-                {
-                    ;
-                }
                 bool intersects = rect.Intersects(ch.mbb);
                 bool contains = ch.mbb.Contains(rect);
                 if (intersects || contains)
@@ -209,10 +201,6 @@ namespace ConsoleApp.STR
 
             foreach (RNode ch in children)
             {
-                if (ch.mbb.YMin == 52.00m && ch.mbb.YMax == 52.00m)
-                {
-                    ;
-                }
                 bool intersects = rect.Intersects(ch.mbb);
                 bool contains = ch.mbb.Contains(rect);
                 if (intersects || contains)
