@@ -17,60 +17,31 @@ namespace ConsoleApp.STR
 
         //wypisz
         //dodaj
-        internal void dodajUrzadzenie(Urzadzenie u)
+        internal void dodajSegment(Segment seg)
         {
-            drzewo.Insert(u);
-        }
-
-        internal void dodajPomiar(int id, Pomiar p)
-        {
-            drzewo.AddMeasure(id, p);
-        }
-
-        internal void dodajPomiar(int ix, DateTime t, decimal v)
-        {
-            drzewo.AddMeasure(ix, t, v);
-        }
-
-        //usun -- nie istnieje
-        internal void usunUrzadzenie(Urzadzenie u)
-        {
-            throw new NotImplementedException();
+            drzewo.Insert(seg);
         }
 
         //szukaj
         //zwraca listę urządzeń znajdujących się w zadanym prostokącie
-        internal List<Urzadzenie> szukaj(Prostopadłościan rect)
+        internal List<Segment> szukaj(Prostopadłościan box)
+        {
+            return drzewo.SearchBy(box);
+        }
+
+        internal List<Segment> szukaj(Rectangle rect)
         {
             return drzewo.SearchBy(rect);
         }
 
-        //zwraca urządzenie w podanym punkcie
-        internal Urzadzenie szukaj(decimal x, decimal y)
+        internal List<Trajektoria> szukajPrzecinajacych(Rectangle rect)
         {
-            return drzewo.SearchBy(x, y);
+            return drzewo.SearchForIntersectingTrajectories(rect);
         }
 
-        //zwraca liczbę pomiarów i agregat powierzchniowy (z czego?)
-        internal (List<int> ids, decimal, decimal) szukajAgregatuPowierzchniowego(Prostopadłościan rect)
+        internal List<Trajektoria> szukajPrzecinajacych(Prostopadłościan box)
         {
-            return drzewo.FindSpaceAggregate(rect);
-        }
-
-        //zwraca agregat czasowy
-        public decimal szukajAgregatuCzasowego(decimal x, decimal y)
-        {
-            return drzewo.GetTimeAggregate(x, y);
-        }
-
-        public void obliczAgregaty()
-        {
-            drzewo.SpaceAggregate();
-        }
-
-        internal void usunPomiar(int urzadzenieID, Pomiar p)
-        {
-            drzewo.RemoveMeasure(urzadzenieID, p);
+            return drzewo.SearchForIntersectingTrajectories(box);
         }
     }
 }
