@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ConsoleApp.klasy
 {
-    internal class Punkt
+    public class Punkt
     {
         public decimal Szerokosc { get; set; }
         public decimal Dlugosc { get; set; }

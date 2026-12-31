@@ -85,7 +85,7 @@ namespace ConsoleApp.STR
             return xDistance + yDistance + tDistance;
         }
 
-        public override void Insert(Urzadzenie dev, TreeWalker adaptor)
+        public override void Insert(Segment dev, TreeWalker adaptor)
         {
             segmenty.Add(dev);
             if (segmenty.Count > MAX_ITEM_COUNT)
@@ -99,15 +99,21 @@ namespace ConsoleApp.STR
         {
             mbb.XMin = decimal.MaxValue;
             mbb.YMin = decimal.MaxValue;
+            mbb.ZMin = DateTime.MaxValue;
+
             mbb.XMax = decimal.MinValue;
             mbb.YMax = decimal.MinValue;
+            mbb.ZMax = DateTime.MinValue;
 
-            foreach (Urzadzenie dev in segmenty)
+            foreach (Segment seg in segmenty)
             {
-                mbb.XMin = Math.Min(mbb.XMin, dev.Dlugosc);
-                mbb.YMin = Math.Min(mbb.YMin, dev.Szerokosc);
-                mbb.XMax = Math.Max(mbb.XMax, dev.Dlugosc);
-                mbb.YMax = Math.Max(mbb.YMax, dev.Szerokosc);
+                mbb.XMin = Math.Min(mbb.XMin, seg.x_min());
+                mbb.YMin = Math.Min(mbb.YMin, seg.y_min());
+                mbb.ZMin = (mbb.ZMin < seg.t_min() ? mbb.ZMin : seg.t_min());
+                
+                mbb.XMax = Math.Max(mbb.XMax, seg.x_max());
+                mbb.YMax = Math.Max(mbb.YMax, seg.y_max());
+                mbb.ZMax = (mbb.ZMax > seg.t_max() ? mbb.ZMax : seg.t_max());
             }
 
         }
@@ -115,19 +121,19 @@ namespace ConsoleApp.STR
         public override void SplitEntries(RNode pNode, RNode kNode)
         {
             decimal maxDiff = decimal.MinValue;
-            Urzadzenie devToAdd = null;
+            Segment segmentsToAdd = null;
             RLeaf destination = (RLeaf)pNode;
 
-            foreach (Urzadzenie dev in segmenty)
+            foreach (Segment seg in segmenty)
             {
-                decimal distP = pNode.mbb.EnlargedBy(dev.Dlugosc, dev.Szerokosc).Area() - pNode.mbb.Area();
-                decimal distK = kNode.mbb.EnlargedBy(dev.Dlugosc, dev.Szerokosc).Area() - kNode.mbb.Area();
+                decimal distP = pNode.mbb.EnlargedBy(seg.Dlugosc, seg.Szerokosc).Area() - pNode.mbb.Area();
+                decimal distK = kNode.mbb.EnlargedBy(seg.Dlugosc, seg.Szerokosc).Area() - kNode.mbb.Area();
                 decimal diff = Math.Abs(distP - distK);
 
                 if (diff > maxDiff)
                 {
                     maxDiff = diff;
-                    devToAdd = dev;
+                    segmentsToAdd = seg;
                     if (distP > distK)
                     {
                         destination = (RLeaf)kNode;
@@ -138,8 +144,8 @@ namespace ConsoleApp.STR
                     }
                 }
             }
-            destination.Add(devToAdd);
-            segmenty.Remove(devToAdd);
+            destination.Add(segmentsToAdd);
+            segmenty.Remove(segmentsToAdd);
         }
 
         public override (double, int) SpaceAggregate(Repo repository)
