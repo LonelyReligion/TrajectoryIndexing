@@ -34,21 +34,19 @@ namespace ConsoleApp.STR
             root = r;
         }
 
-        public List<Segment> SearchBy(Prostopadłościan prost)
-        {
-            return root.SearchBy(prost);
-        }
 
-        public List<Trajektoria> SearchBy(Prostopadłościan prost)
-        {
-            return root.SearchBy(prost);
+        public List<Segment> SearchBy(Prostopadłościan box) {
+            return root.SearchBy(box);
         }
-
-        public List<Trajektoria> SearchBy(Rectangle rect)
-        {
-            return root.SearchBy(x, y);
+        public List<Segment> SearchBy(Rectangle rect) {
+            return root.SearchBy(rect);
         }
-
+        public List<Trajektoria> SearchForIntersectingTrajectories(Prostopadłościan box) {
+            return root.SearchForIntersectingTrajectories(box);
+        }
+        public List<Trajektoria> SearchForIntersectingTrajectories(Rectangle rect) {
+            return root.SearchForIntersectingTrajectories(rect);
+        }
     }
 
 
