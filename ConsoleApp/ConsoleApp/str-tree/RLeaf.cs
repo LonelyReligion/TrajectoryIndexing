@@ -148,20 +148,6 @@ namespace ConsoleApp.STR
             segmenty.Remove(segmentsToAdd);
         }
 
-
-        public override Urzadzenie SearchBy(decimal x, decimal y)
-        {
-            Urzadzenie result = null;
-            foreach (Urzadzenie dev in segmenty)
-            {
-                if (Equals(x, dev.Dlugosc) && Equals(y, dev.Szerokosc))
-                {
-                    result = dev;
-                }
-            }
-            return result;
-        }
-
         public override List<Segment> SearchBy(Prostopadłościan box) {
             List<Segment> result = new List<Segment>();
 
@@ -187,7 +173,39 @@ namespace ConsoleApp.STR
             }
             return result;
         }
-        public override List<Trajektoria> SearchForIntersectingTrajectories(Prostopadłościan box) { }
-        public override List<Trajektoria> SearchForIntersectingTrajectories(Rectangle rect) { }
+        public override List<Trajektoria> SearchForIntersectingTrajectories(Prostopadłościan box) {
+            List<Segment> przecinajace_seg = new List<Segment>();
+            foreach (Segment seg in segmenty)
+            {
+                if (box.Intersects(seg))
+                {
+                    przecinajace_seg.Add(seg);
+                }
+            }
+
+            List<Trajektoria> result = new List<Trajektoria>();
+            foreach (Segment seg in przecinajace_seg)
+            {
+                result.Add(seg.Trajektoria);
+            }
+            return result;
+        }
+        public override List<Trajektoria> SearchForIntersectingTrajectories(Rectangle rect) {
+            List<Segment> przecinajace_seg = new List<Segment>();
+            foreach (Segment seg in segmenty)
+            {
+                if (rect.Intersects(seg))
+                {
+                    przecinajace_seg.Add(seg);
+                }
+            }
+
+            List<Trajektoria> result = new List<Trajektoria>();
+            foreach (Segment seg in przecinajace_seg)
+            {
+                result.Add(seg.Trajektoria);
+            }
+            return result;
+        }
     }
 }

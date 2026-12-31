@@ -73,6 +73,10 @@ namespace ConsoleApp.STR
             return XMin < other.XMax && XMax > other.XMin && YMin < other.YMax && YMax > other.YMin;
         }
 
+        public bool Intersects(Segment other)
+        {
+            return XMin < other.x_max() && XMax > other.x_min() && YMin < other.y_max() && YMax > other.x_min();
+        }
 
         public decimal Distance(Rectangle r)
         {

@@ -77,6 +77,16 @@ namespace ConsoleApp.STR
             return XMin < other.XMax && XMax > other.XMin && YMin < other.YMax && YMax > other.YMin && ZMin < other.ZMax && ZMax > other.ZMin;
         }
 
+        public bool Intersects(Segment other)
+        {
+            return Intersects(new Prostopadłościan(other));
+        }
+
+
+        public bool Intersects(Rectangle other)
+        {
+            return XMin < other.XMax && XMax > other.XMin && YMin < other.YMax && YMax > other.YMin;
+        }
 
         public decimal Distance(Prostopadłościan r)
         {
