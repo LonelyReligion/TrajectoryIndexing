@@ -85,6 +85,11 @@ namespace ConsoleApp.STR
             return xDistance + yDistance;
         }
 
+        public Prostopadłościan EnlargedBy(Segment other)
+        {
+            return EnlargedBy(new Prostopadłościan(other));
+        }
+
         public Prostopadłościan EnlargedBy(Prostopadłościan other)
         {
             return new Prostopadłościan(

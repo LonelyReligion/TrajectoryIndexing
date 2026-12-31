@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ConsoleApp.klasy;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -47,6 +48,18 @@ namespace ConsoleApp.STR
         public bool Contains(decimal x, decimal y)
         {
             return XMin <= x && YMin <= y && XMax >= x && YMax >= y;
+        }
+
+        //ignorujemy wymiar czasu
+        public bool Contains(Segment seg)
+        {
+            return XMin <= seg.x_min() && YMin <= seg.y_min() && XMax >= seg.x_max() && YMax >= seg.y_max();
+        }
+
+        //ignorujemy wymiar czasu
+        public bool Contains(Prostopadłościan box)
+        {
+            return XMin <= box.XMin && YMin <= box.YMin && XMax >= box.XMax && YMax >= box.YMax;
         }
 
         public bool Intersects(Rectangle other)

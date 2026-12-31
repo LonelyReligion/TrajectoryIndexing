@@ -126,8 +126,8 @@ namespace ConsoleApp.STR
 
             foreach (Segment seg in segmenty)
             {
-                decimal distP = pNode.mbb.EnlargedBy(seg.Dlugosc, seg.Szerokosc).Area() - pNode.mbb.Area();
-                decimal distK = kNode.mbb.EnlargedBy(seg.Dlugosc, seg.Szerokosc).Area() - kNode.mbb.Area();
+                decimal distP = pNode.mbb.EnlargedBy(seg).Area() - pNode.mbb.Area();
+                decimal distK = kNode.mbb.EnlargedBy(seg).Area() - kNode.mbb.Area();
                 decimal diff = Math.Abs(distP - distK);
 
                 if (diff > maxDiff)
@@ -148,39 +148,6 @@ namespace ConsoleApp.STR
             segmenty.Remove(segmentsToAdd);
         }
 
-        public override (double, int) SpaceAggregate(Repo repository)
-        {
-            double sum = 0;
-            int counter = 0;
-            foreach (Urzadzenie dev in segmenty)
-            {
-                if (dev.IsMeasurementValid())
-                {
-                    sum += (double)dev.LastMeasurement().Wartosc;
-                    counter++;
-                }
-            }
-            if (counter > 0)
-            {
-                decimal valueSpaceAggregate = (decimal)sum / counter;
-                ostatni_agregat_powierzchniowy = new SpaceAggregate(mbb, DateTime.Now, valueSpaceAggregate);
-            }
-            return (sum, counter);
-        }
-
-        public override List<Urzadzenie> SearchBy(Prostopadłościan rect)
-        {
-            List<Urzadzenie> result = new List<Urzadzenie>();
-
-            foreach (Urzadzenie dev in segmenty)
-            {
-                if (rect.Contains(dev.Dlugosc, dev.Szerokosc))
-                {
-                    result.Add(dev);
-                }
-            }
-            return result;
-        }
 
         public override Urzadzenie SearchBy(decimal x, decimal y)
         {
@@ -195,9 +162,32 @@ namespace ConsoleApp.STR
             return result;
         }
 
-        public override (List<int>, decimal, decimal) FindSpaceAggregate(Prostopadłościan rect)
-        {
-            throw new NotImplementedException();
+        public override List<Segment> SearchBy(Prostopadłościan box) {
+            List<Segment> result = new List<Segment>();
+
+            foreach (Segment seg in segmenty)
+            {
+                if (box.Contains(seg))
+                {
+                    result.Add(seg);
+                }
+            }
+            return result;
         }
+
+        public override List<Segment> SearchBy(Rectangle rect) {
+            List<Segment> result = new List<Segment>();
+
+            foreach (Segment seg in segmenty)
+            {
+                if (rect.Contains(seg))
+                {
+                    result.Add(seg);
+                }
+            }
+            return result;
+        }
+        public override List<Trajektoria> SearchForIntersectingTrajectories(Prostopadłościan box) { }
+        public override List<Trajektoria> SearchForIntersectingTrajectories(Rectangle rect) { }
     }
 }
