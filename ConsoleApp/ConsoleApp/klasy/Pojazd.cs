@@ -9,10 +9,11 @@ namespace ConsoleApp.klasy
 {
     internal abstract class Pojazd
     {
+        Generator generator = Generator.pobierzInstancje();
         Trajektoria trajektoria = new Trajektoria();
         public bool w_podrozy { get; private set; }
         
-        private CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        private CancellationTokenSource cancellationTokenSource;
         private CancellationToken cancellationToken;
         public Pojazd() {
             w_podrozy = false;
@@ -30,29 +31,51 @@ namespace ConsoleApp.klasy
 
         public void rozpocznijPrzejazd()
         {
-            zarejestruj_przejazd();
-            cancellationToken = cancellationTokenSource.Token;
-            //tu uruchamiamy wstek ktory co iles bedzie informowal o tym gdzie pojazd sie znajduje 
-            Task zadanie = jedź();
-            zadanie.Start();
-            throw new NotImplementedException();
+            if (!w_podrozy)
+            {
+                cancellationTokenSource = new CancellationTokenSource(); //pojazd jest wielokrotnego uzytku
+                cancellationToken = cancellationTokenSource.Token;
+                //tu uruchamiamy wstek ktory co iles bedzie informowal o tym gdzie pojazd sie znajduje 
+                jedź();
+            }
         }
 
         public void zakonczPrzejazd()
         {
-            zarejestruj_koniec();
-            cancellationTokenSource.Cancel();
-            //zatrzymuje ww watek za pomoca cancellation token
-            throw new NotImplementedException();
+            if (w_podrozy)
+            {
+                //zatrzymuje watek za pomoca cancellation token
+                cancellationTokenSource.Cancel();
+            }
         }
 
         private async Task jedź() {
+            zarejestruj_przejazd();
+
+            (decimal x_poczatkowe, decimal y_poczatkowe) = generator.generujPoczątekTrasy();
+            zarejestruj_przystanek(x_poczatkowe, y_poczatkowe);
+            decimal x_poprzednie = x_poczatkowe;
+            decimal y_poprzednie = y_poczatkowe;
+
             while (!cancellationToken.IsCancellationRequested) {
-                //to generator generuje kolejny punkt trasy
-                //(tych z listy)
-                //idziemy dalej
-                //powtarzamy co krok
+                try
+                {
+                    //to generator generuje kolejny punkt trasy
+                    (decimal x, decimal y) = generator.generujLokalizacje(x_poprzednie, y_poprzednie);
+                    //idziemy dalej
+                    zarejestruj_przystanek(x, y);
+                    //powtarzamy co krok
+                    x_poprzednie = x;
+                    y_poprzednie = y;
+                    await Task.Delay(5000, cancellationToken);
+                }
+                catch (OperationCanceledException) 
+                { 
+                    //anulowanie w trakcie oczekiwania
+                }
             }
+
+            zarejestruj_koniec();
         } 
     }
 }
