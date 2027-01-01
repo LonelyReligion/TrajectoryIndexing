@@ -18,8 +18,6 @@ namespace ConsoleApp.STR
 
         public Prostopadłościan mbb { get; }
 
-        protected SpaceAggregate ostatni_agregat_powierzchniowy;
-
         //zwraca liczbe dzieci albo 0 jezeli to lisc
         public abstract int zwrocLiczbeDzieci();
         public RNode(decimal xmin, decimal ymin, DateTime zmin, decimal xmax, decimal ymax, DateTime zmax)
