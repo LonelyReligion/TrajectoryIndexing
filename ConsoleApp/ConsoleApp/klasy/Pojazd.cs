@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ConsoleApp.narzędzia;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -32,7 +33,8 @@ namespace ConsoleApp.klasy
             zarejestruj_przejazd();
             cancellationToken = cancellationTokenSource.Token;
             //tu uruchamiamy wstek ktory co iles bedzie informowal o tym gdzie pojazd sie znajduje 
-            Task.Run(() => { jedź(); });
+            Task zadanie = jedź();
+            zadanie.Start();
             throw new NotImplementedException();
         }
 
@@ -44,7 +46,7 @@ namespace ConsoleApp.klasy
             throw new NotImplementedException();
         }
 
-        private async void jedź() {
+        private async Task jedź() {
             while (!cancellationToken.IsCancellationRequested) {
                 //to generator generuje kolejny punkt trasy
                 //(tych z listy)

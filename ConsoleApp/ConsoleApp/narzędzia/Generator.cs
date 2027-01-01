@@ -20,7 +20,7 @@ namespace ConsoleApp.narzędzia
         decimal x_max = 24.09m;
         decimal y_max = 54.5m;
 
-        private Random rnd = new Random();
+        private Random rnd = Random.Shared;
         public (decimal, decimal) generujPoczątekTrasy() 
         {
             //wyznaczamy losowy punkt startowy
