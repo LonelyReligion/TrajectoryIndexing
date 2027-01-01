@@ -32,11 +32,24 @@ namespace ConsoleApp.narzędzia
         //przekazujemy poprzednia lokalizacje
         public (decimal, decimal) generujLokalizacje(decimal x, decimal y) 
         {
-            //losujemy odleglosc od kunktu w jakims niewielkim zakresie
-            //losujemy kierunek
-            //pilnujemy zeby nie wypasc poza zakres
-            //jak co to losujemy jeszcze raz
-            throw new NotImplementedException();
+            while (true) //jak co, to losujemy jeszcze raz
+            {
+                //losujemy kierunek
+                int kierunek_x = (rnd.NextDouble() >= 0.5 ? 1 : -1);
+                int kierunek_y = (rnd.NextDouble() >= 0.5 ? 1 : -1);
+
+                //losujemy odleglosc od kunktu w jakims niewielkim zakresie
+                decimal delta_x = (decimal)rnd.NextDouble() / 100.0m;
+                decimal delta_y = (decimal)rnd.NextDouble() / 100.0m;
+
+                //pilnujemy zeby nie wypasc poza zakres
+                decimal nowy_x = x + kierunek_x * delta_x;
+                decimal nowy_y = y + kierunek_y * delta_y;
+                if (nowy_x >= x_min && nowy_x <= x_max && nowy_y >= y_min && nowy_y <= y_max) {
+                    //miodzio
+                    return (nowy_x, nowy_y);
+                } 
+            }
         }
     }
 }
