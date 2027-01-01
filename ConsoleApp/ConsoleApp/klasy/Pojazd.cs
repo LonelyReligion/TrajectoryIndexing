@@ -35,7 +35,10 @@ namespace ConsoleApp.klasy
         public void rozpocznijPrzejazd()
         {
             //tu uruchamiamy wstek ktory co iles bedzie informowal o tym gdzie pojazd sie znajduje 
+            //to generator generuje kolejny punkt trasy
             //(tych z listy)
+            //idziemy dalej
+            //powtarzamy co krok
             throw new NotImplementedException();
         }
 
