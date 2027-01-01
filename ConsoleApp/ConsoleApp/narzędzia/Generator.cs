@@ -4,16 +4,37 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using System.Threading;
 
 namespace ConsoleApp.narzędzia
 {
     internal class Generator
     {
+        private static Generator _instancja;
+
         //nim zaimplementujemy drzewo str do  konca musimy sprawdzic czy to dziala
         //potrzebujemy do tego przykladowych danych
         //to tez jeszcze nie odzwierciedla tego, jak bedzie to wygladalo w ostatecznym projekcie
         //ten plik to szkielet atp
-        public Generator() { }
+
+        //singleton
+        private Generator() { 
+
+        }
+        private static readonly object _lock = new object(); //bezpieczenstwo watkow
+        public static Generator pobierzInstancje() {
+            if (_instancja == null)
+            {
+                lock (_lock)
+                {
+                    if (_instancja == null)
+                    {
+                        _instancja = new Generator();
+                    }
+                }
+            }
+            return _instancja;
+        }
 
         decimal x_min = 14.07m;
         decimal y_min = 49m;
